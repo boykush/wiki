@@ -1,0 +1,38 @@
+name: redline
+
+on:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  redline:
+    name: redline
+    # A fork's token is read-only, so the comment could not be posted.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # checkout
+      pull-requests: write # comment on the files
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the diff starts at the merge base
+
+      - name: Test
+        run: node --test .github/actions/redline/redline.test.mjs
+
+      - name: Comment
+        uses: $/.github/actions/redline
+        with:
+          # .agents/ holds the copies of skills that apm deploys from upstream.
+          paths: |
+            *.md
+            :!.agents/

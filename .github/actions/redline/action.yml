@@ -1,0 +1,15 @@
+name: Redline
+description: Comment on each file of a pull request with its rewritten lines, marked up the way a proofreader would
+inputs:
+  token:
+    description: Token that can write pull request comments
+    default: ${{ github.token }}
+  paths:
+    description: Git pathspecs to diff, one per line
+    default: "*.md"
+  max-files:
+    description: Comment on no file at all when more than this many have rewritten lines
+    default: "10"
+runs:
+  using: node24
+  main: index.mjs
