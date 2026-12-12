@@ -3,7 +3,7 @@
   "author": {
     "name": "boykush"
   },
-  "description": "Remote MCP server for boykush's Scraps wiki, and the skill that bookmarks something to read later as an issue of the wiki's repository. Search, read, and add to the reading list from any repository without restating any of it in each one.",
+  "description": "Remote MCP server for boykush's Scraps wiki, the skill that looks terms up in it before talking about them, and the skill that bookmarks something to read later as an issue of the wiki's repository. Search, read, and add to the reading list from any repository without restating any of it in each one.",
   "name": "wiki-remote",
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

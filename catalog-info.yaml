@@ -60,8 +60,8 @@ kind: AiResource
 metadata:
   name: wiki-remote
   description: >-
-    wiki-mcp への参照と、後で読むものを wiki の Issue に残す skill を束ねた plugin（Agent Plugins の形）。apm が
-    読む `apm.yml` を隣に生成して持つ
+    wiki-mcp への参照と、wiki を引いて話を合わせる skill、後で読むものを wiki の Issue に残す skill を束ねた
+    plugin（Agent Plugins の形）。apm が読む `apm.yml` を隣に生成して持つ
   links:
     - url: https://backstage.boykush.com/catalog/default/api/wiki-mcp
       title: MCP サーバー（wiki-mcp）
@@ -72,7 +72,21 @@ spec:
   owner: user:boykush
   system: knowledge
   skills:
+    - airesource:wiki-lookup
     - airesource:bookmark
+---
+apiVersion: backstage.io/v1alpha1
+kind: AiResource
+metadata:
+  name: wiki-lookup
+  description: 用語を説明する前や、心当たりで聞かれたときに wiki を引き、本人の理解に合わせて話す手順
+  annotations:
+    backstage.io/source-location: url:https://github.com/boykush/wiki/tree/main/plugins/wiki-remote/skills/wiki-lookup/
+spec:
+  type: skill
+  lifecycle: production
+  owner: user:boykush
+  system: knowledge
 ---
 apiVersion: backstage.io/v1alpha1
 kind: AiResource
