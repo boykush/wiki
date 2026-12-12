@@ -25,67 +25,32 @@ export function neutralize(text) {
     .join("");
 }
 
-const words = new Intl.Segmenter("ja", { granularity: "word" });
-// Characters that mean something to TeX or to inline Markdown.
-const UNSAFE = /[\\{}$#%&^~`<>*_]/;
-
-/** Math is the one syntax whose color GitHub keeps. It never wraps, so each word is its own. */
-function colorize(type, text) {
-  const chunks = [];
-  for (const { segment } of words.segment(text)) {
-    // Closing punctuation stays with its word, or it could start a line.
-    if (chunks.length && /^[\p{Pe}\p{Pf}\p{Po}ー]+$/u.test(segment) && chunks.at(-1).trim())
-      chunks[chunks.length - 1] += segment;
-    else chunks.push(segment);
-  }
-  const color = { del: "red", ins: "green" }[type];
-  return chunks
-    .map((chunk) => (chunk.trim() ? `$\`\\color{${color}}{\\textsf{${chunk}}}\`$` : chunk))
-    .join("");
-}
-
-function tagged(type, text) {
+function mark(type, text) {
   const tag = { del: "del", ins: "mark" }[type];
-  return `<${tag}>${neutralize(text)}</${tag}>`;
-}
-
-function mark(type, text, color) {
   // A tag across a cell border would break the table.
   return text
     .split(/(\s*\|\s*)/)
-    .map((cell, i) => {
-      if (i % 2 || !cell) return cell;
-      if (!color) return tagged(type, cell);
-      return cell
-        .split(ATOMIC)
-        .map((part, k) => {
-          if (!part) return "";
-          // Links and code would die inside math, so they keep a plain mark.
-          const live = k % 2 && !part.startsWith("[[");
-          return live || UNSAFE.test(part) ? tagged(type, part) : colorize(type, part);
-        })
-        .join("");
-    })
+    .map((part, i) => (i % 2 || !part ? part : `<${tag}>${neutralize(part)}</${tag}>`))
     .join("");
 }
 
-function markLine(type, text, color) {
+function markLine(type, text) {
   if (!text.trim() || TABLE_RULE.test(text)) return type === "ins" ? text : "";
   const [prefix] = text.match(PREFIX);
-  return prefix + mark(type, text.slice(prefix.length), color);
+  return prefix + mark(type, text.slice(prefix.length));
 }
 
-function renderRow({ line, before, after }, linkTo, { linkUnchanged, color }) {
-  if (after === null) return markLine("del", before, color);
+function renderRow({ line, before, after }, linkTo, linkUnchanged) {
+  if (after === null) return markLine("del", before);
   const link = UNLINKABLE.test(after) ? "" : ` ${linkTo(line)}`;
   if (before === after) return neutralize(after) + (linkUnchanged ? link : "");
-  if (before === null) return markLine("ins", after, color) + link;
+  if (before === null) return markLine("ins", after) + link;
   const [was] = before.match(PREFIX);
   const [now] = after.match(PREFIX);
   if (was.replace(/\d+/, "1") !== now.replace(/\d+/, "1"))
-    return `${markLine("del", before, color)}\n${markLine("ins", after, color)}${link}`;
+    return `${markLine("del", before)}\n${markLine("ins", after)}${link}`;
   const inline = diffLine(before.slice(was.length), after.slice(now.length))
-    .map(({ type, text }) => (type === "same" ? neutralize(text) : mark(type, text, color)))
+    .map(({ type, text }) => (type === "same" ? neutralize(text) : mark(type, text)))
     .join("");
   return now + inline + link;
 }
@@ -114,7 +79,7 @@ function verbatimEnd(rows, start) {
   return end < 0 ? rows.length - 1 : end;
 }
 
-function renderBlocks(rows, linkTo, options) {
+function renderBlocks(rows, linkTo, linkUnchanged) {
   const blocks = [];
   for (let i = 0; i < rows.length; i++) {
     const end = verbatimEnd(rows, i);
@@ -125,7 +90,7 @@ function renderBlocks(rows, linkTo, options) {
         ? renderVerbatim(part, linkTo)
         : end !== null
           ? part.map((r) => r.after).join("\n")
-          : renderRow(rows[i], linkTo, options);
+          : renderRow(rows[i], linkTo, linkUnchanged);
     blocks.push({ changed, text });
     i = end ?? i;
   }
@@ -137,13 +102,9 @@ export function renderComment({ path, rows }, prUrl) {
   const anchor = `${prUrl}/files#diff-${createHash("sha256").update(path).digest("hex")}`;
   const linkTo = (line) => `<sub><a href="${anchor}R${line}">L${line}</a></sub>`;
   let blocks;
-  // Links and color outweigh the text, so a long page gives those up before any of it.
-  for (const options of [
-    { linkUnchanged: true, color: true },
-    { linkUnchanged: false, color: true },
-    { linkUnchanged: false, color: false },
-  ]) {
-    blocks = renderBlocks(rows, linkTo, options);
+  // The links outweigh the text, so a long page gives up those on unchanged lines first.
+  for (const linkUnchanged of [true, false]) {
+    blocks = renderBlocks(rows, linkTo, linkUnchanged);
     const page = `${MARKER}\n${blocks.map((b) => b.text).join("\n")}`;
     if (page.length <= MAX_BODY) return page;
   }
