@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { diffDocument, diffLine } from "./diff.mjs";
-import { escapeText, renderComment } from "./render.mjs";
+import { neutralize, renderComment } from "./render.mjs";
 
 const side = (runs, drop) => runs.filter((r) => r.type !== drop).map((r) => r.text).join("");
 
@@ -31,39 +31,45 @@ test("both texts can be read back from the runs", () => {
   assert.equal(side(runs, "del"), b);
 });
 
-test("lists rewritten lines only, numbered in the new document", () => {
-  const before = "title\nthe quick brown fox\nremoved entirely";
-  const after = "title\nadded 12345\nthe quick red fox";
-  assert.deepEqual(diffDocument(before, after).map((e) => e.line), [3]);
+test("pairs every line in reading order, numbered in the new document", () => {
+  const rows = diffDocument("title\nthe quick brown fox", "title\nadded 12345\nthe quick red fox");
+  assert.deepEqual(rows, [
+    { line: 1, before: "title", after: "title" },
+    { line: 2, before: null, after: "added 12345" },
+    { line: 3, before: "the quick brown fox", after: "the quick red fox" },
+  ]);
 });
 
-test("neutralizes mentions, references and markup", () => {
-  const text = escapeText("@someone #12 <img> **b** https://github.com/o/r/issues/1");
-  assert.doesNotMatch(text, /@|<|\*|:\/\//);
-  assert.match(text, /&#64;&#8203;someone/);
-});
-
-test("stays under the comment size limit", () => {
-  const runs = [{ type: "ins", text: "字".repeat(40_000) }];
-  const edits = [1, 2].map((line) => ({ line, runs }));
-  const body = renderComment({ path: "a.md", edits }, "https://example.com/pull/1");
-  assert.ok(body.length < 65_536);
-  assert.match(body, /1 more line\(s\)/);
+test("keeps markup but neutralizes mentions and references", () => {
+  assert.equal(
+    neutralize("**b** @someone #12 `@x` <https://github.com/o/r/issues/1>"),
+    "**b** @&#8203;someone #&#8203;12 `@x` <https://redirect.github.com/o/r/issues/1>",
+  );
 });
 
 const render = (before, after) =>
-  renderComment({ path: "a.md", edits: diffDocument(before, after) }, "https://example.com/pull/1");
+  renderComment({ path: "a.md", rows: diffDocument(before, after) }, "https://example.com/pull/1");
 
-test("strikes out old words beside the new ones, inside the rendered block", () => {
-  const body = render("## The old `code` title", "## The new `code` title");
-  assert.match(body, /<h3>The <del>old<\/del><mark>new<\/mark> <code>code<\/code> title/);
+test("shows the whole page with the marks in place", () => {
+  const body = render("## Old title\n\nkept *text*", "## New title\n\nkept *text*");
+  assert.match(body, /\n## <del>Old<\/del><mark>New<\/mark> title <sub>.*\n\nkept \*text\*$/);
 });
 
-test("strikes out a fully rewritten block and leaves the new one plain", () => {
-  const runs = [
-    { type: "del", text: "朝食" },
-    { type: "ins", text: "会議" },
-  ];
-  const body = renderComment({ path: "a.md", edits: [{ line: 1, runs }] }, "https://example.com");
-  assert.match(body, /<p><del>朝食<\/del><\/p>\n<p>会議 <sub>/);
+test("keeps tables and links intact", () => {
+  assert.match(render("| a | old x |", "| a | new x |"), /\| a \| <del>old<\/del><mark>new<\/mark> x \|$/);
+  assert.match(
+    render("The full story is told in [a](https://a.example) now", "The full story is told in [a](https://b.example) now"),
+    /<del>\[a\]\(https:\/\/a\.example\)<\/del><mark>\[a\]\(https:\/\/b\.example\)<\/mark>/,
+  );
+});
+
+test("shows edited code as a diff", () => {
+  assert.match(render("```sh\nrun old\n```", "```sh\nrun new\n```"), /`{5}diff\n ```sh\n-run old\n\+run new\n ```\n`{5}/);
+});
+
+test("falls back to the changed parts of a page too long for a comment", () => {
+  const long = "字".repeat(70_000);
+  const body = render(`${long}\nthe old end`, `${long}\nthe new end`);
+  assert.ok(body.length < 65_536);
+  assert.match(body, /<mark>new<\/mark>/);
 });

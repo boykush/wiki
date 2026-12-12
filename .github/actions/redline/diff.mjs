@@ -7,7 +7,8 @@ const MAX_CELLS = 4_000_000;
 const words = new Intl.Segmenter("ja", { granularity: "word" });
 
 // Marks inside a link, code span or URL would split its syntax, so each is one token.
-const ATOMIC = /(\[\[[^\]]*\]\]|`[^`]*`|https?:\/\/[^\s<>)"'、。]+)/;
+export const ATOMIC =
+  /(\[\[[^\]]*\]\]|`[^`]*`|!?\[[^\]]*\]\([^)]*\)|<https?:\/\/[^>]*>|https?:\/\/[^\s<>)"'、。]+)/;
 
 export function tokenize(text) {
   return text
@@ -151,16 +152,16 @@ export function diffLine(before, after) {
 }
 
 /**
- * Lists the lines rewritten between two documents as { line, runs }, numbered in the new one.
- * A line only added or only removed is left out: an ordinary diff already reads well there.
+ * Pairs the lines of two documents as { line, before, after }, in reading order.
+ * `line` counts in the new document; an added line has a null `before`, a removed one a null `after`.
  */
 export function diffDocument(before, after) {
-  const edits = [];
+  const rows = [];
   let line = 1;
   const runs = diffArrays(before.split(/\r?\n/), after.split(/\r?\n/));
   for (let k = 0; k < runs.length; ) {
     if (runs[k].type === "same") {
-      line += runs[k++].items.length;
+      for (const text of runs[k++].items) rows.push({ line: line++, before: text, after: text });
       continue;
     }
     const dels = [];
@@ -168,9 +169,15 @@ export function diffDocument(before, after) {
     for (; k < runs.length && runs[k].type !== "same"; k++)
       (runs[k].type === "del" ? dels : inss).push(...runs[k].items);
     for (const [i, j] of align(dels, inss, LINE_THRESHOLD))
-      if (i !== null && j !== null)
-        edits.push({ line: line + j, runs: diffLine(dels[i], inss[j]) });
+      rows.push({
+        line: j === null ? null : line + j,
+        before: i === null ? null : dels[i],
+        after: j === null ? null : inss[j],
+      });
     line += inss.length;
   }
-  return edits;
+  return rows;
 }
+
+export const isRewritten = ({ before, after }) =>
+  before !== null && after !== null && before !== after;

@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { diffDocument } from "./diff.mjs";
+import { diffDocument, isRewritten } from "./diff.mjs";
 import { MARKER, renderComment } from "./render.mjs";
 
 const { GITHUB_API_URL, GITHUB_EVENT_PATH, GITHUB_REPOSITORY } = process.env;
@@ -55,9 +55,9 @@ const paths = INPUT_PATHS.split("\n").map((p) => p.trim()).filter(Boolean);
 let files = editedFiles(base, pr.head.sha, paths)
   .map(({ from, path }) => ({
     path,
-    edits: diffDocument(git("show", `${base}:${from}`), git("show", `${pr.head.sha}:${path}`)),
+    rows: diffDocument(git("show", `${base}:${from}`), git("show", `${pr.head.sha}:${path}`)),
   }))
-  .filter((f) => f.edits.length);
+  .filter((f) => f.rows.some(isRewritten));
 
 if (files.length > maxFiles) {
   console.log(`::notice::${files.length} files have rewritten lines, over max-files (${maxFiles}); not commenting.`);
