@@ -18,6 +18,14 @@ test("shows a rewritten sentence as old, then new", () => {
   assert.deepEqual(runs.map((r) => r.type).sort(), ["del", "ins"]);
 });
 
+test("alternates old and new inside a sentence that keeps some of its words", () => {
+  const runs = diffLine(
+    "人間の役割は、成熟に応じて実行者から検証者へ移る",
+    "人間の役割は手を動かす実行者から、結果を検証する側へ移る",
+  );
+  assert.ok(runs.filter((r) => r.type === "same").length >= 3);
+});
+
 test("keeps a wiki link whole", () => {
   const runs = diffLine("属性（AWSではタグ）に基づく認可", "属性（[[AWS]]ではタグ）に基づく認可");
   assert.ok(runs.some((r) => r.type === "ins" && r.text === "[[AWS]]"));

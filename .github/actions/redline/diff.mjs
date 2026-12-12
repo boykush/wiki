@@ -1,5 +1,5 @@
-// Below this similarity a pair reads better as "old, then new" than as marks inside one text.
-const SENTENCE_THRESHOLD = 0.5;
+// Below this similarity two sentences share only stray particles, and marks inside them mislead.
+const SENTENCE_THRESHOLD = 0.2;
 const LINE_THRESHOLD = 0.3;
 // Past this many cells the LCS table costs more than the precision is worth.
 const MAX_CELLS = 4_000_000;
