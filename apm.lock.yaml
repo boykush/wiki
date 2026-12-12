@@ -60,8 +60,8 @@ dependencies:
 - repo_url: boykush/scraps
   name: pkm
   host: github.com
-  resolved_commit: cdfcfe25332bb9d436e5edda932fc8b2dea655b3
-  resolved_ref: cdfcfe25332bb9d436e5edda932fc8b2dea655b3
+  resolved_commit: ae33b70867bdd8305b6b96de59cd1622c10bed71
+  resolved_ref: ae33b70867bdd8305b6b96de59cd1622c10bed71
   version: 0.5.1
   virtual_path: plugins/pkm
   is_virtual: true
