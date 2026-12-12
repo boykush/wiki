@@ -50,3 +50,12 @@ test("stays under the comment size limit", () => {
   assert.ok(body.length < 65_536);
   assert.match(body, /1 more line\(s\)/);
 });
+
+test("highlights edited words and cuts the text far from them", () => {
+  const far = "字".repeat(100);
+  const edits = diffDocument(`${far} old word`, `${far} new word`);
+  const body = renderComment({ path: "a.md", edits }, "https://example.com/pull/1");
+  assert.match(body, /<mark>old<\/mark>/);
+  assert.match(body, /<mark>new<\/mark>/);
+  assert.match(body, /<td>…字+ <mark>/);
+});
