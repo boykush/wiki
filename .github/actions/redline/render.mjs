@@ -10,6 +10,8 @@ const ZWSP = "&#8203;";
 const PREFIX = /^\s*(?:#{1,6}\s+|(?:>\s?)+|(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?)?/;
 const FENCE = /^\s*(`{3,}|~{3,})/;
 const TABLE_RULE = /^\s*\|[\s:|-]+$/;
+// Text after any of these would change what the line means.
+const UNLINKABLE = /^\s*(?:\||([-*_=])(?:\s*\1)*\s*$|\[[^\]]+\]:|$)/;
 
 /** Keeps Markdown as it is, but stops it from notifying people or linking back to issues. */
 export function neutralize(text) {
@@ -38,10 +40,10 @@ function markLine(type, text) {
   return prefix + mark(type, text.slice(prefix.length));
 }
 
-function renderRow({ line, before, after }, linkTo) {
-  if (before === after) return neutralize(after);
+function renderRow({ line, before, after }, linkTo, linkUnchanged) {
   if (after === null) return markLine("del", before);
-  const link = after.trim() && !after.trimStart().startsWith("|") ? ` ${linkTo(line)}` : "";
+  const link = UNLINKABLE.test(after) ? "" : ` ${linkTo(line)}`;
+  if (before === after) return neutralize(after) + (linkUnchanged ? link : "");
   if (before === null) return markLine("ins", after) + link;
   const [was] = before.match(PREFIX);
   const [now] = after.match(PREFIX);
@@ -77,10 +79,7 @@ function verbatimEnd(rows, start) {
   return end < 0 ? rows.length - 1 : end;
 }
 
-/** Renders the whole page as it reads, old words struck out beside the new ones. */
-export function renderComment({ path, rows }, prUrl) {
-  const anchor = `${prUrl}/files#diff-${createHash("sha256").update(path).digest("hex")}`;
-  const linkTo = (line) => `<sub><a href="${anchor}R${line}">L${line}</a></sub>`;
+function renderBlocks(rows, linkTo, linkUnchanged) {
   const blocks = [];
   for (let i = 0; i < rows.length; i++) {
     const end = verbatimEnd(rows, i);
@@ -91,13 +90,24 @@ export function renderComment({ path, rows }, prUrl) {
         ? renderVerbatim(part, linkTo)
         : end !== null
           ? part.map((r) => r.after).join("\n")
-          : renderRow(rows[i], linkTo);
+          : renderRow(rows[i], linkTo, linkUnchanged);
     blocks.push({ changed, text });
     i = end ?? i;
   }
+  return blocks;
+}
 
-  const page = `${MARKER}\n${blocks.map((b) => b.text).join("\n")}`;
-  if (page.length <= MAX_BODY) return page;
+/** Renders the whole page as it reads, old words struck out beside the new ones. */
+export function renderComment({ path, rows }, prUrl) {
+  const anchor = `${prUrl}/files#diff-${createHash("sha256").update(path).digest("hex")}`;
+  const linkTo = (line) => `<sub><a href="${anchor}R${line}">L${line}</a></sub>`;
+  let blocks;
+  // The links outweigh the text, so a long page gives up those on unchanged lines first.
+  for (const linkUnchanged of [true, false]) {
+    blocks = renderBlocks(rows, linkTo, linkUnchanged);
+    const page = `${MARKER}\n${blocks.map((b) => b.text).join("\n")}`;
+    if (page.length <= MAX_BODY) return page;
+  }
   // Too long for a comment: fall back to the changed parts alone.
   let body = MARKER;
   for (const { text } of blocks.filter((b) => b.changed)) {

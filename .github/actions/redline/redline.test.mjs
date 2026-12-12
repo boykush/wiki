@@ -52,7 +52,7 @@ const render = (before, after) =>
 
 test("shows the whole page with the marks in place", () => {
   const body = render("## Old title\n\nkept *text*", "## New title\n\nkept *text*");
-  assert.match(body, /\n## <del>Old<\/del><mark>New<\/mark> title <sub>.*\n\nkept \*text\*$/);
+  assert.match(body, /\n## <del>Old<\/del><mark>New<\/mark> title <sub>.*\n\nkept \*text\* <sub>.*L3<\/a><\/sub>$/);
 });
 
 test("keeps tables and links intact", () => {
@@ -72,4 +72,17 @@ test("falls back to the changed parts of a page too long for a comment", () => {
   const body = render(`${long}\nthe old end`, `${long}\nthe new end`);
   assert.ok(body.length < 65_536);
   assert.match(body, /<mark>new<\/mark>/);
+});
+
+test("numbers unchanged lines too, except where a link would break them", () => {
+  const rest = "\n\n- item\n\n---\n\n| a |\n|---|";
+  const body = render(`the old title${rest}`, `the new title${rest}`);
+  assert.match(body, /\n- item <sub>.*>L3<\/a><\/sub>\n\n---\n\n\| a \|\n\|---\|$/);
+});
+
+test("drops the numbers of unchanged lines before any text", () => {
+  const long = Array.from({ length: 600 }, (_, i) => `line ${i}`).join("\n");
+  const body = render(`the old title\n${long}`, `the new title\n${long}`);
+  assert.match(body, />L1<\/a>/);
+  assert.match(body, /\nline 599$/);
 });
