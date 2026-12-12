@@ -40,6 +40,9 @@ test("pairs every line in reading order, numbered in the new document", () => {
   ]);
 });
 
+const red = (text) => `$\`\\color{red}{\\textsf{${text}}}\`$`;
+const green = (text) => `$\`\\color{green}{\\textsf{${text}}}\`$`;
+
 test("keeps markup but neutralizes mentions and references", () => {
   assert.equal(
     neutralize("**b** @someone #12 `@x` <https://github.com/o/r/issues/1>"),
@@ -52,11 +55,12 @@ const render = (before, after) =>
 
 test("shows the whole page with the marks in place", () => {
   const body = render("## Old title\n\nkept *text*", "## New title\n\nkept *text*");
-  assert.match(body, /\n## <del>Old<\/del><mark>New<\/mark> title <sub>.*\n\nkept \*text\* <sub>.*L3<\/a><\/sub>$/);
+  assert.ok(body.includes(`\n## ${red("Old")}${green("New")} title <sub>`));
+  assert.match(body, /\n\nkept \*text\* <sub>.*L3<\/a><\/sub>$/);
 });
 
 test("keeps tables and links intact", () => {
-  assert.match(render("| a | old x |", "| a | new x |"), /\| a \| <del>old<\/del><mark>new<\/mark> x \|$/);
+  assert.ok(render("| a | old x |", "| a | new x |").endsWith(`| a | ${red("old")}${green("new")} x |`));
   assert.match(
     render("The full story is told in [a](https://a.example) now", "The full story is told in [a](https://b.example) now"),
     /<del>\[a\]\(https:\/\/a\.example\)<\/del><mark>\[a\]\(https:\/\/b\.example\)<\/mark>/,
@@ -85,4 +89,10 @@ test("drops the numbers of unchanged lines before any text", () => {
   const body = render(`the old title\n${long}`, `the new title\n${long}`);
   assert.match(body, />L1<\/a>/);
   assert.match(body, /\nline 599$/);
+});
+
+test("colors a sentence word by word, and leaves what TeX would misread to tags", () => {
+  const body = render("a\n\n", "a\n\n次の文。\n\n100% sure");
+  assert.ok(body.includes(`${green("次")}${green("の")}${green("文。")}`));
+  assert.ok(body.includes("<mark>100% sure</mark>"));
 });
