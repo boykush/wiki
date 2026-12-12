@@ -60,14 +60,14 @@ const render = (before, after) =>
 
 test("shows the whole page with the marks in place", () => {
   const body = render("## Old title\n\nkept *text*", "## New title\n\nkept *text*");
-  assert.match(body, /\n## <del>Old<\/del><mark>New<\/mark> title <sub>.*\n\nkept \*text\* <sub>.*L3<\/a><\/sub>$/);
+  assert.match(body, /\n## <del>Old<\/del><ins><mark>New<\/mark><\/ins> title <sub>.*\n\nkept \*text\* <sub>.*L3<\/a><\/sub>$/);
 });
 
 test("keeps tables and links intact", () => {
-  assert.match(render("| a | old x |", "| a | new x |"), /\| a \| <del>old<\/del><mark>new<\/mark> x \|$/);
+  assert.match(render("| a | old x |", "| a | new x |"), /\| a \| <del>old<\/del><ins><mark>new<\/mark><\/ins> x \|$/);
   assert.match(
     render("The full story is told in [a](https://a.example) now", "The full story is told in [a](https://b.example) now"),
-    /<del>\[a\]\(https:\/\/a\.example\)<\/del><mark>\[a\]\(https:\/\/b\.example\)<\/mark>/,
+    /<del>\[a\]\(https:\/\/a\.example\)<\/del><ins><mark>\[a\]\(https:\/\/b\.example\)<\/mark><\/ins>/,
   );
 });
 
@@ -79,7 +79,7 @@ test("falls back to the changed parts of a page too long for a comment", () => {
   const long = "字".repeat(70_000);
   const body = render(`${long}\nthe old end`, `${long}\nthe new end`);
   assert.ok(body.length < 65_536);
-  assert.match(body, /<mark>new<\/mark>/);
+  assert.match(body, /<ins><mark>new<\/mark><\/ins>/);
 });
 
 test("numbers unchanged lines too, except where a link would break them", () => {

@@ -26,11 +26,12 @@ export function neutralize(text) {
 }
 
 function mark(type, text) {
-  const tag = { del: "del", ins: "mark" }[type];
+  // The highlight alone is faint on the dark theme, hence the underline.
+  const [open, close] = { del: ["<del>", "</del>"], ins: ["<ins><mark>", "</mark></ins>"] }[type];
   // A tag across a cell border would break the table.
   return text
     .split(/(\s*\|\s*)/)
-    .map((part, i) => (i % 2 || !part ? part : `<${tag}>${neutralize(part)}</${tag}>`))
+    .map((part, i) => (i % 2 || !part ? part : `${open}${neutralize(part)}${close}`))
     .join("");
 }
 
