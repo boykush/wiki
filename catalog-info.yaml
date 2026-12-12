@@ -43,8 +43,8 @@ metadata:
     boykush/wiki（Scraps wiki）を検索・参照する remote MCP サーバー。読み取り専用・無認証。公開エンドポイントは
     infrastructure-as-code が持つ
   links:
-    - url: https://github.com/boykush/wiki/blob/main/plugins/wiki-remote-mcp/mcp.json
-      title: 接続先の持ち主（plugin wiki-remote-mcp）
+    - url: https://github.com/boykush/wiki/blob/main/plugins/wiki-remote/mcp.json
+      title: 接続先の持ち主（plugin wiki-remote）
       icon: github
 spec:
   type: mcp-server
@@ -58,9 +58,10 @@ spec:
 apiVersion: backstage.io/v1alpha1
 kind: AiResource
 metadata:
-  name: wiki-remote-mcp
+  name: wiki-remote
   description: >-
-    wiki-mcp への参照を1つ持つだけの plugin（Agent Plugins の形）。apm が読む `apm.yml` を隣に生成して持つ
+    wiki-mcp への参照と、後で読むものを wiki の Issue に残す skill を束ねた plugin（Agent Plugins の形）。apm が
+    読む `apm.yml` を隣に生成して持つ
   links:
     - url: https://backstage.boykush.com/catalog/default/api/wiki-mcp
       title: MCP サーバー（wiki-mcp）
@@ -70,4 +71,18 @@ spec:
   lifecycle: production
   owner: user:boykush
   system: knowledge
-  skills: []
+  skills:
+    - airesource:bookmark
+---
+apiVersion: backstage.io/v1alpha1
+kind: AiResource
+metadata:
+  name: bookmark
+  description: 後で読む公開の資料や用語を、業務の情報を残さずに wiki の Issue へ残す手順
+  annotations:
+    backstage.io/source-location: url:https://github.com/boykush/wiki/tree/main/plugins/wiki-remote/skills/bookmark/
+spec:
+  type: skill
+  lifecycle: production
+  owner: user:boykush
+  system: knowledge
