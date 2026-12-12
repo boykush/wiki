@@ -51,11 +51,19 @@ test("stays under the comment size limit", () => {
   assert.match(body, /1 more line\(s\)/);
 });
 
-test("highlights edited words and cuts the text far from them", () => {
-  const far = "字".repeat(100);
-  const edits = diffDocument(`${far} old word`, `${far} new word`);
-  const body = renderComment({ path: "a.md", edits }, "https://example.com/pull/1");
-  assert.match(body, /<mark>old<\/mark>/);
-  assert.match(body, /<mark>new<\/mark>/);
-  assert.match(body, /<td>…字+ <mark>/);
+const render = (before, after) =>
+  renderComment({ path: "a.md", edits: diffDocument(before, after) }, "https://example.com/pull/1");
+
+test("strikes out old words beside the new ones, inside the rendered block", () => {
+  const body = render("## The old `code` title", "## The new `code` title");
+  assert.match(body, /<h3>The <del>old<\/del><mark>new<\/mark> <code>code<\/code> title/);
+});
+
+test("strikes out a fully rewritten block and leaves the new one plain", () => {
+  const runs = [
+    { type: "del", text: "朝食" },
+    { type: "ins", text: "会議" },
+  ];
+  const body = renderComment({ path: "a.md", edits: [{ line: 1, runs }] }, "https://example.com");
+  assert.match(body, /<p><del>朝食<\/del><\/p>\n<p>会議 <sub>/);
 });
