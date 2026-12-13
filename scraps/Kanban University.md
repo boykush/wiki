@@ -4,4 +4,4 @@ sources:
 ---
 #[[Agile]]
 
-2010年に David J Anderson と Kanban の愛好家たちが創設した団体
+2010年に[[David J Anderson]]と Kanban の愛好家たちが創設した団体
