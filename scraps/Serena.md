@@ -1,5 +1,6 @@
 ---
 type: Tool
+status: deprecated
 ---
 
 #[[Agentic Engineering]]
