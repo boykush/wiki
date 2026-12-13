@@ -1,7 +1,6 @@
 ---
 type: Tool
 status: deprecated
-superseded_by: "/Claude Code/LSP Plugins.md"
 ---
 
 #[[Agentic Engineering]]
