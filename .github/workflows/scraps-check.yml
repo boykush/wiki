@@ -45,7 +45,7 @@ jobs:
 
       - name: Setup Scraps
         if: steps.changes.outputs.relevant == 'true'
-        uses: boykush/scraps@db1e075dc086781153cd00b98ebd54c81f609582 # v5.4.0
+        uses: boykush/scraps@bc713fb60e04307d403066439e8597aac3354b75 # v5.5.0
 
       - name: Check
         if: steps.changes.outputs.relevant == 'true'
