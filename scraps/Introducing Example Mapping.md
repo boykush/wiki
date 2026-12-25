@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "ストーリー、ルール、具体例、疑問を4色の付箋で並べ、受け入れ基準の共通理解を短時間で作る実例マッピングを提案した Matt Wynne の記事の風間裕也による翻訳。"
+description: "付箋で受け入れ基準の共通理解を作る、実例マッピングを提案した Matt Wynne の記事。"
 resource: "https://nihonbuson.hatenadiary.jp/entry/ExampleMapping"
 ---
 

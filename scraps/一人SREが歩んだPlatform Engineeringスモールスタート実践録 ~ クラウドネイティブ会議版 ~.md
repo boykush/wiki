@@ -1,6 +1,6 @@
 ---
 type: Slide
-description: "Terraform によるコード化、AI 付き Slack bot での権限管理、Golden Path の改善などで、大規模チームでなくてもプラットフォームを作れると説く MIXI の井上翔太の経験報告。"
+description: "Terraform や AI 付き Slack bot で、一人でもプラットフォームを作れるという経験報告。"
 resource: "https://speakerdeck.com/syossan27/ren-sregabu-ndaplatform-engineeringsumorusutatoshi-jian-lu-kuraudoneiteibuhui-yi-ban"
 ---
 

@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "OpenTelemetry がスパンにイベントを付ける Span Event API を非推奨にし、イベントを Logs API での記録に統一する方針を伝える公式ブログ記事。"
+description: "OpenTelemetry のスパンイベントを非推奨にし、イベントの記録を Logs API に統一する方針。"
 resource: "https://opentelemetry.io/blog/2026/deprecating-span-events/"
 ---
 

@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "AI エージェントと人が知識を共有するための形式 OKF の v0.1 を発表し、動機と、BigQuery のデータセットから文書を作る参照実装を紹介する Google Cloud の公式ブログ記事。"
+description: "Google Cloud が知識を共有する形式 OKF の v0.1 を発表し、動機と参照実装を紹介する記事。"
 resource: "https://cloud.google.com/blog/ja/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing/"
 ---
 

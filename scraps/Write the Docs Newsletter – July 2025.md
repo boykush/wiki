@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "アニメーション GIF の扱い、ドキュメント監査、アジャイルとの連携、テクニカルライティングでの AI の使いどころを取り上げた、Write the Docs コミュニティの2025年7月号。"
+description: "ドキュメント監査やアジャイルとの連携、テクニカルライティングでの AI の使いどころ。"
 resource: "https://www.writethedocs.org/blog/newsletter-july-2025/"
 ---
 

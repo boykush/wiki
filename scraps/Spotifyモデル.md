@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "自律的な職能横断チームのスクワッド、それを束ねるトライブ、同じ職能をつなぐチャプターからなる Spotify の組織設計を紹介した、Scaling Agile @ Spotify の記事。"
+description: "スクワッド、トライブ、チャプターからなる Spotify の自律的なチームの組織設計。"
 resource: "https://blog.crisp.se/2012/11/14/henrikkniberg/scaling-agile-at-spotify"
 sources:
   - resource: "https://leantrenches.wordpress.com/2013/10/16/scaling-agile-at-spotify-ja/"

@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "過剰なデフォルト権限、キャッシュポイズニング、secrets: inherit の3つを GitHub Actions の権限昇格の経路として挙げ、permissions の最小化や PAT の移行などの対策を解説する Flatt Security のブログ記事。"
+description: "過剰な permissions、キャッシュポイズニング、secrets: inherit による権限昇格と対策。"
 resource: "https://blog.flatt.tech/entry/2026-github-actions-security-part2"
 ---
 

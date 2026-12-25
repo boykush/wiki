@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "チームに不可欠な調整や支援などコーディング以外の仕事（Glue Work）が昇進評価で軽視され、キャリアの罠になることと、その対策を論じた Tanya Reilly のブログ記事。"
+description: "コーディング以外の不可欠な仕事（Glue Work）が昇進で軽視される問題と、その対策。"
 resource: "https://www.noidea.dog/glue/"
 ---
 

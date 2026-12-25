@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "技術的負債は意図して戦略的に負うものであり、ただの汚いコードを負債と呼ぶべきではないと主張する Robert C. Martin のブログ記事。"
+description: "技術的負債は戦略的に負うもので、ただの汚いコードは負債ではないという主張。"
 resource: "https://sites.google.com/site/unclebobconsultingllc/a-mess-is-not-a-technical-debt"
 ---
 

@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "npm パッケージ @bitwarden/cli にマルウェアが混入し、SSH 鍵やトークン、AI ツールの設定が窃取対象となった侵害について、多段ペイロードの仕組みと対策をまとめた Flatt Security のブログ記事。"
+description: "npm の @bitwarden/cli にマルウェアが混入し、認証情報が狙われた侵害と、その対策。"
 resource: "https://blog.flatt.tech/entry/bitwarden_compromise"
 ---
 

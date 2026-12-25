@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "エージェントに作業を任せるほど確かめずに受け入れる認知的降伏へ滑り落ち、認知負債がたまるとして、説明責任を手放さず批判的思考を保つ方法を勧める Addy Osmani の記事。"
+description: "エージェントに任せるほどたまる認知負債を避け、批判的思考を保つための勧め。"
 resource: "https://x.com/addyosmani/article/2117512471930167377"
 verified:
   - by: claude-code/claude-opus-5-5

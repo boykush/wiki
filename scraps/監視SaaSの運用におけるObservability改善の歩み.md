@@ -1,6 +1,6 @@
 ---
 type: Slide
-description: "Mackerel の SRE が、ログのメトリクス化、OpenTelemetry のトレース、成熟度モデルと SLI/SLO による優先度付けで、自社サービスの可観測性を高めた経験を紹介する SRE Kaigi の発表。"
+description: "Mackerel の SRE が、OpenTelemetry のトレースなどで自社サービスの可観測性を高めた経験。"
 ---
 
 #[[Observability]]

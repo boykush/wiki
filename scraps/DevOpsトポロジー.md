@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "開発と運用のチーム構造を、避けるべきアンチタイプと望ましいタイプに分類した、チームトポロジーの元になった Matthew Skelton の記事の吉羽龍太郎による翻訳。"
+description: "開発と運用のチーム構造を良い型と避けるべき型に分類した、チームトポロジーの元になった記事。"
 resource: "https://www.ryuzee.com/contents/blog/14567"
 ---
 

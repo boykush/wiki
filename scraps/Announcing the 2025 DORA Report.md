@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "AI 支援ソフトウェア開発を扱う DORA の2025年レポートを発表し、AI の採用率と信頼度、内部プラットフォームの普及、DORA AI Capabilities Model と7つのチームアーキタイプを紹介する Google Cloud のブログ記事。"
+description: "AI 支援ソフトウェア開発を扱う DORA の2025年レポートの発表と要点。"
 resource: "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report/"
 ---
 

@@ -1,6 +1,6 @@
 ---
 type: Slide
-description: "開発者の認知負荷を減らすプラットフォームを製品として育てる考え方を、SRE との違い、チーム設計、Backstage や Crossplane、KubeVela の実装例から説明する市川豊の入門資料。"
+description: "開発者の認知負荷を減らす考え方と、Backstage や Crossplane の例を紹介する入門資料。"
 ---
 
  [[Platform Engineering]]

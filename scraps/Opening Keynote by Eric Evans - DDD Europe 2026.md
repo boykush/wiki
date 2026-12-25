@@ -1,5 +1,5 @@
 ---
-description: "コードからドメインの語彙を LLM と決定論的なコードで取り出して比べる自作ツール Domain Language Surveyor を紹介し、AI の時代にも DDD は有効だがモデルの姿は変わると論じる、Eric Evans の DDD Europe 2026 基調講演。"
+description: "LLM でコードから語彙を取り出す実験をもとに、AI の時代も DDD は有効だがモデルの姿は変わると論じる講演。"
 resource: "https://www.youtube.com/watch?v=iZ2-Nzdsnb4"
 verified:
   - by: claude-code/claude-opus-5-6

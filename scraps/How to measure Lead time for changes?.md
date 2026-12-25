@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "DORA の指標である変更のリードタイムを Lead time や Cycle time と比べ、あくまで概算であることを示しながら測り方を紹介する Codacy のブログ記事。"
+description: "変更のリードタイムを Lead time や Cycle time と比べ、概算としての測り方を紹介する記事。"
 resource: "https://blog.codacy.com/how-to-measure-lead-time-for-changes"
 ---
 

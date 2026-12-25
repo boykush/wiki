@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "2025年3月に GitHub Actions の人気 action のタグが悪意のある commit へ付け替えられ、secrets がログに漏洩したサプライチェーン攻撃 CVE-2025-30066 を報告する StepSecurity のブログ記事。"
+description: "GitHub Actions の人気 action のタグが付け替えられ、secrets がログに漏洩した2025年3月の攻撃。"
 resource: "https://www.stepsecurity.io/blog/harden-runner-detection-tj-actions-changed-files-action-is-compromised"
 ---
 

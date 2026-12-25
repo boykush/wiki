@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "アカウントロックアウト、Device Cookies、レートリミット、CAPTCHA など、パスワードの総当たりを防ぐ対策を組み合わせるよう勧める OWASP Community の記事。"
+description: "アカウントロックアウトやレートリミットなどを組み合わせて総当たり攻撃を防ぐ、OWASP の解説。"
 resource: "https://community.owasp.org/controls/Blocking_Brute_Force_Attacks"
 ---
 
