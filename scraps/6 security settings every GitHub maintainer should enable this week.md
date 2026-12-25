@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "GitHub リポジトリのメンテナーがすぐ有効にすべき、脆弱性報告や push protection などの無料設定6つ。"
+description: "SECURITY.md や Private vulnerability reporting など、無料で有効にすべき設定6つ。"
 resource: "https://github.blog/security/6-security-settings-every-github-maintainer-should-enable-this-week/"
 ---
 

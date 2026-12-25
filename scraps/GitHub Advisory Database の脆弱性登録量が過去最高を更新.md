@@ -1,6 +1,6 @@
 ---
 type: Blog
-description: "脆弱性の報告と CVE 申請が2026年に急増し、レビューに遅れが出ている状況。"
+description: "Private vulnerability reporting の報告と CVE 申請が急増し、レビューが遅れている状況。"
 resource: "https://github.blog/security/supply-chain-security/inside-the-advisory-database-and-what-happens-when-vulnerability-volume-breaks-records/"
 ---
 

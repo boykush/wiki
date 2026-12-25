@@ -1,6 +1,6 @@
 ---
 type: Slide
-description: "Cucumber School などの無料教材と、メンテナの解雇と資金難によるコミュニティの危機。"
+description: "実例マッピングの記事などの無料教材と、メンテナの解雇と資金難によるコミュニティの危機。"
 resource: "https://speakerdeck.com/nihonbuson/bdd"
 ---
 
