@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "マイクロサービスには複雑さという割増の代償があり、全てのシステムに適するわけではないと警鐘を鳴らす Martin Fowler の2015年のブログ記事。"
 resource: "https://martinfowler.com/bliki/MicroservicePremium.html"
 ---
 

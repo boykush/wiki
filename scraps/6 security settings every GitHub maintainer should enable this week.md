@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "SECURITY.md、プライベート脆弱性レポート、Secret scanning と push protection、Dependabot、Code scanning、ブランチ保護の6つの無料設定を、GitHub リポジトリのメンテナーがすぐ有効にすべきものとして勧める GitHub Blog の記事。"
 resource: "https://github.blog/security/6-security-settings-every-github-maintainer-should-enable-this-week/"
 ---
 

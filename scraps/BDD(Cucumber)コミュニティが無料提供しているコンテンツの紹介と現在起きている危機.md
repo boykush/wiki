@@ -1,5 +1,6 @@
 ---
 type: Slide
+description: "実例マッピングや BRIEF の原則の記事、Cucumber School など無料で学べる教材を紹介し、主要メンテナの解雇と資金難によるコミュニティの危機を報告する風間裕也の登壇資料。"
 resource: "https://speakerdeck.com/nihonbuson/bdd"
 ---
 

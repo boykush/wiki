@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "開発のリードタイム、サイクルタイム、変更のリードタイムを区別し、変更のリードタイムならエンジニアリングチームの中だけで目標を達成できると主張する Haystack のブログ記事。"
 resource: "https://www.usehaystack.io/blog/lead-time-cycle-time-change-lead-time"
 ---
 

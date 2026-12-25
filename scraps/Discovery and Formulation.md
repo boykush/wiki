@@ -1,5 +1,6 @@
 ---
 type: Slide
+description: "ユーザーストーリーマッピングと実例マッピングで振る舞いの合意を作り、シナリオに書き起こして共通言語とテストにつなげる、BDD の発見と定式化を扱う Wouter Lagerweij のワークショップ資料。"
 ---
 
 ## Story Mapping, Example Mapping and Scenario Writing

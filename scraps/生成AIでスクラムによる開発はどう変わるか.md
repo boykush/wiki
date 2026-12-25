@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "実装がボトルネックでなくなると課題は AI への入力の準備と出力の検証に移るとして、スプリントの短縮、小チーム化、見積りの見直しなどイベントや作成物の変化を論じる吉羽龍太郎の発表資料。"
 resource: "https://www.ryuzee.com/contents/blog/14605"
 ---
 

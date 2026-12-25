@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "GitHub が社内の全アクティブリポジトリに custom properties で検証済みのオーナーシップを付け、所有者のいないリポジトリを自動アーカイブした取り組みの事例記事。"
 resource: "https://github.blog/security/application-security/how-github-gave-every-repository-a-durable-owner/"
 ---
 

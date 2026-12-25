@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "デプロイの頻度、変更のリードタイム、変更障害率、サービス復元時間の4つの指標の定義と計測方法を説明する Google Cloud のブログ記事。"
 resource: "https://cloud.google.com/blog/ja/products/gcp/using-the-four-keys-to-measure-your-devops-performance"
 sources:
   - resource: "https://cloud.google.com/blog/products/devops-sre/using-the-four-keys-to-measure-your-devops-performance?hl=en"

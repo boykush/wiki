@@ -1,5 +1,6 @@
 ---
 type: Slide
+description: "lockfile と GitHub Actions の SHA pin の強制、aqua の checksum 検証、リリース直後のパッケージを避ける cooldown など、少人数で続けられる依存関係の対策の運用事例。"
 resource: "https://speakerdeck.com/yuyatakeyama/supply-chain-security-at-layerx-corporate-engineering"
 ---
 

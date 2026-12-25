@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "OIDC や Trusted Publishing で長期の secrets を無くしても、runner のメモリから一時クレデンシャルが盗まれうるとして、クレーム検証、job の分離、検知による軽減策を解説する Flatt Security のブログ記事。"
 resource: "https://blog.flatt.tech/entry/2026-github-actions-security-part3"
 ---
 

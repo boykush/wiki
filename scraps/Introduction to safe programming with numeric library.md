@@ -1,5 +1,6 @@
 ---
 type: Slide
+description: "料金計算などで生じる端数誤差を、Scala の Spire ライブラリの有理数型 Rational で避ける安全な数値計算の技法を紹介する Scala Matsuri 2024 の発表。"
 ---
 
 ## 数値ライブラリで始める安全なプログラミング

@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "gh auth login --expiring で、短命なアクセストークンをリフレッシュトークンで自動更新する方式を GitHub CLI に public preview で追加したと発表する2026年10月の GitHub Changelog。"
 resource: "https://github.blog/changelog/2026-10-21-github-cli-opt-in-to-expiring-auto-refreshing-oauth-tokens/"
 ---
 

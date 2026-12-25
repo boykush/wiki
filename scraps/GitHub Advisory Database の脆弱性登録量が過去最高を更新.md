@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "2026年に脆弱性の報告と CVE 申請が急増し、アドバイザリの発行量が過去最高になる一方でレビューに遅れが出ている状況を伝える GitHub の記事。"
 resource: "https://github.blog/security/supply-chain-security/inside-the-advisory-database-and-what-happens-when-vulnerability-volume-breaks-records/"
 ---
 

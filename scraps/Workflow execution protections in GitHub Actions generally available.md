@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "ワークフローを起動できる人とイベントを許可リストで制御する機能の一般提供と、public リポジトリで pull_request_target を無効にする既定ルールの強制を予告する2026年9月の GitHub Changelog。"
 resource: "https://github.blog/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available/"
 ---
 

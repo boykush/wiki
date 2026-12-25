@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "CodeQL、zizmor、OpenSSF Scorecard、poutine、checkov を比べ、GitHub Actions のワークフローの脆弱性のうち静的解析で見つかるものと人の判断が要るものを整理した Flatt Security のブログ記事。"
 resource: "https://blog.flatt.tech/entry/2026-github-actions-security-part4"
 ---
 

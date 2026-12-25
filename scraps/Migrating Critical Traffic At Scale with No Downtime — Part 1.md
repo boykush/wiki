@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "本番トラフィックを複製して新しい経路にも流し、応答を比べて正しさと性能を確かめてから無停止で移行する手法（リプレイテスト）を述べた Netflix の技術ブログ記事。"
 resource: "https://netflixtechblog.com/migrating-critical-traffic-at-scale-with-no-downtime-part-1-ba1c7a1c7835"
 ---
 

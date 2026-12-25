@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "レビュー依頼やマージできる PR を集める Inbox、saved views、AND / OR の検索、新しいフィルタを備えた github.com/pulls の一般提供を発表する2026年7月の GitHub Changelog。"
 resource: "https://github.blog/changelog/2026-07-09-new-pull-requests-dashboard-is-now-generally-available/"
 sources:
   - resource: "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/viewing-all-of-your-issues-and-pull-requests"

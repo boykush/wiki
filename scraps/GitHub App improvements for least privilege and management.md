@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "リポジトリ作成だけを許す権限の新設、offline_access によるリフレッシュトークンの取得、認証情報タブなど、GitHub App と fine-grained PAT の改善を発表した2026年10月の GitHub Changelog。"
 resource: "https://github.blog/changelog/2026-10-13-github-app-improvements-for-least-privilege-and-management/"
 ---
 

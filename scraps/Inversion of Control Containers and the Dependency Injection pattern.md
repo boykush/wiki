@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "IoC（制御の反転）では広すぎるとして依存性の注入という用語を定め、コンストラクタ、セッター、インターフェースの3つの注入方法を説明した Martin Fowler の2004年の記事。"
 resource: "https://martinfowler.com/articles/injection.html"
 ---
 

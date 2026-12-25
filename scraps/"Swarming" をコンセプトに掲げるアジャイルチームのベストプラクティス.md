@@ -1,5 +1,6 @@
 ---
 type: Slide
+description: "モブプログラミング、フィーチャーブランチの禁止、ストラングラーフィグによる段階的な置き換えなど、チーム一丸で仕事に取り組み属人性を減らす実践を紹介する boykush の XP祭り2024 の発表。"
 ---
 
 #[[Agile]] #[[Team Organization]] #[[Continuous Integration]] #[[Continuous Delivery]]

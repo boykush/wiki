@@ -1,5 +1,6 @@
 ---
 type: Slide
+description: "Scala の Eff を使い、認可の管理と判定を分離して、インタープリタの実行時に認可チェックを強制する実装を紹介する発表資料。"
 ---
 
 #[[Programming]] #[[Security/Authorization]]
