@@ -60,9 +60,9 @@ dependencies:
 - repo_url: boykush/scraps
   name: pkm
   host: github.com
-  resolved_commit: 4479e01e44988d22f5fa9d4561a836c3cac1dfaf
-  resolved_ref: 4479e01e44988d22f5fa9d4561a836c3cac1dfaf
-  version: 0.6.3
+  resolved_commit: 7beaab6628ed91eb177287b362e4c31cbc88182e
+  resolved_ref: 7beaab6628ed91eb177287b362e4c31cbc88182e
+  version: 0.6.4
   virtual_path: plugins/pkm
   is_virtual: true
   package_type: marketplace_plugin
@@ -92,7 +92,7 @@ dependencies:
     .claude/skills/learn/SKILL.md: sha256:0e7d54d4745a2c7a322b1daa4864c44b966d53ed351932f2016683af983e5c9f
     .claude/skills/recall/SKILL.md: sha256:f9b360912ceca5c9828aaddc8301c54657b7504c179c8195dceeb8c01cf959fe
     .claude/skills/verify/SKILL.md: sha256:d6d05d25a063b8c6ad664819416cd5ff53b009313f9e41ce01f9b0825f6d55ea
-  content_hash: sha256:252abad382c8f261c03e554277cccfbd662f1d9e4a51f6644f8f86c648c7fd64
+  content_hash: sha256:93bd8cfc871c43dc3a1a8c0e8528c073a47a8549ed7d3df7baa571eb08e57f29
 deployments:
 - kind: project-relative
   target: claude
