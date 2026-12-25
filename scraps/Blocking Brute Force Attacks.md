@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "アカウントロックアウトやレートリミットなどを組み合わせて総当たり攻撃を防ぐ、OWASP の解説。"
 resource: "https://community.owasp.org/controls/Blocking_Brute_Force_Attacks"
 ---
 

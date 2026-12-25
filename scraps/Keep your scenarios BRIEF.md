@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "BDD の Gherkin シナリオを保守しやすく書くための6つの原則。"
 resource: "https://cucumber.io/blog/bdd/keep-your-scenarios-brief/"
 sources:
   - resource: "https://nihonbuson.hatenadiary.jp/entry/keep-your-scenarios-brief"

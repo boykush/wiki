@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "コーディング以外の不可欠な仕事（Glue Work）が昇進で軽視される問題と、その対策。"
 resource: "https://www.noidea.dog/glue/"
 ---
 

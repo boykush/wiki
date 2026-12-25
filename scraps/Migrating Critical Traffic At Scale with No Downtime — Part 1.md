@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "Netflix が本番トラフィックを複製し、新旧の応答を比べてから切り替える移行手法。"
 resource: "https://netflixtechblog.com/migrating-critical-traffic-at-scale-with-no-downtime-part-1-ba1c7a1c7835"
 ---
 

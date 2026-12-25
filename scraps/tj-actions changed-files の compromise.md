@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "GitHub Actions の人気 action のタグが付け替えられ、secrets がログに漏洩した2025年3月の攻撃。"
 resource: "https://www.stepsecurity.io/blog/harden-runner-detection-tj-actions-changed-files-action-is-compromised"
 ---
 

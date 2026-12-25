@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "長期の secrets を無くしても、runner のメモリから一時クレデンシャルが盗まれうるという解説。"
 resource: "https://blog.flatt.tech/entry/2026-github-actions-security-part3"
 ---
 

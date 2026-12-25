@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "マイクロサービスを9つの特徴から説明した、Martin Fowler と James Lewis の2014年の記事。"
 resource: "https://martinfowler.com/articles/microservices.html"
 ---
 

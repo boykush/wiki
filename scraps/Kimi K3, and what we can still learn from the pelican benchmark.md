@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "Moonshot AI の推論モデル Kimi K3 の性能と、ペリカンのベンチマークに残る価値と限界。"
 resource: "https://simonwillison.net/2026/Jul/16/kimi-k3/"
 ---
 

@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "技術的負債は戦略的に負うもので、ただの汚いコードは負債ではないという主張。"
 resource: "https://sites.google.com/site/unclebobconsultingllc/a-mess-is-not-a-technical-debt"
 ---
 

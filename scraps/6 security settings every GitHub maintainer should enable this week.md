@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "SECURITY.md や Private vulnerability reporting など、無料で有効にすべき設定6つ。"
 resource: "https://github.blog/security/6-security-settings-every-github-maintainer-should-enable-this-week/"
 ---
 

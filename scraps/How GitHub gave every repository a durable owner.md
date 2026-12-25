@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "GitHub が社内の全リポジトリにオーナーシップを付け、所有者のないものをアーカイブした事例。"
 resource: "https://github.blog/security/application-security/how-github-gave-every-repository-a-durable-owner/"
 ---
 

@@ -1,5 +1,6 @@
 ---
 type: Slide
+description: "Terraform や AI 付き bot で、一人でもプラットフォームを作れるという経験報告。"
 resource: "https://speakerdeck.com/syossan27/ren-sregabu-ndaplatform-engineeringsumorusutatoshi-jian-lu-kuraudoneiteibuhui-yi-ban"
 ---
 

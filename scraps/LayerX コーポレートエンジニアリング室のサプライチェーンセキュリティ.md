@@ -1,5 +1,6 @@
 ---
 type: Slide
+description: "依存の pin の強制と、公開直後のパッケージを避ける cooldown を少人数で続ける運用。"
 resource: "https://speakerdeck.com/yuyatakeyama/supply-chain-security-at-layerx-corporate-engineering"
 ---
 

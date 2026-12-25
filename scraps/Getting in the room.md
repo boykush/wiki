@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "スタッフエンジニアが重要な意思決定の会議に入り、居続けるための心得。"
 resource: "https://lethain.com/getting-in-the-room/"
 ---
 

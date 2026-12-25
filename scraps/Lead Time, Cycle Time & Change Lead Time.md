@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "サイクルタイムなどと区別し、変更のリードタイムはエンジニアリングチームに閉じて改善できるとする主張。"
 resource: "https://www.usehaystack.io/blog/lead-time-cycle-time-change-lead-time"
 ---
 

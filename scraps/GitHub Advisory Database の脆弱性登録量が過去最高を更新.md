@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "Private vulnerability reporting の報告と CVE 申請が急増し、レビューが遅れている状況。"
 resource: "https://github.blog/security/supply-chain-security/inside-the-advisory-database-and-what-happens-when-vulnerability-volume-breaks-records/"
 ---
 

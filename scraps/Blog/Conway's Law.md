@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "コンウェイの法則の解説と、逆コンウェイ戦略やドメイン駆動設計との関連。"
 resource: "https://martinfowler.com/bliki/ConwaysLaw.html"
 ---
 

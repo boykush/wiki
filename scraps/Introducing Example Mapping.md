@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "付箋で受け入れ基準の共通理解を作る、実例マッピングを提案した Matt Wynne の記事。"
 resource: "https://nihonbuson.hatenadiary.jp/entry/ExampleMapping"
 ---
 

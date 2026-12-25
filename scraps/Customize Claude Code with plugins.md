@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "スラッシュコマンドやフック、MCP サーバーをまとめて導入できるプラグイン機能のパブリックベータの発表。"
 resource: "https://claude.com/blog/claude-code-plugins"
 ---
 

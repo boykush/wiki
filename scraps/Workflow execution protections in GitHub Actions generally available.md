@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "ワークフローを起動できる人とイベントの制御と、pull_request_target の既定での無効化の発表。"
 resource: "https://github.blog/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available/"
 ---
 

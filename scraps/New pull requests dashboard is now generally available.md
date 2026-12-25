@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "レビュー依頼などを集める Inbox や saved views を備えた、新しい PR 一覧の一般提供の発表。"
 resource: "https://github.blog/changelog/2026-07-09-new-pull-requests-dashboard-is-now-generally-available/"
 sources:
   - resource: "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/viewing-all-of-your-issues-and-pull-requests"

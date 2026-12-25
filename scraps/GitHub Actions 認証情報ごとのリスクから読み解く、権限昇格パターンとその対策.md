@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "過剰な permissions、キャッシュポイズニング、secrets: inherit による権限昇格と対策。"
 resource: "https://blog.flatt.tech/entry/2026-github-actions-security-part2"
 ---
 

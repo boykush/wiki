@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "開発と運用のチーム構造を良い型と避けるべき型に分類した、チームトポロジーの元になった記事。"
 resource: "https://www.ryuzee.com/contents/blog/14567"
 ---
 

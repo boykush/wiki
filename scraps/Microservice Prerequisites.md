@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "マイクロサービスを増やす前に要る、迅速なプロビジョニング、監視、デプロイの条件。"
 resource: "https://martinfowler.com/bliki/MicroservicePrerequisites.html"
 ---
 

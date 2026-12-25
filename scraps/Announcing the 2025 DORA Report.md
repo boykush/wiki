@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "AI 支援ソフトウェア開発を扱う DORA の2025年レポートの発表と要点。"
 resource: "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report/"
 ---
 

@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "社内開発者プラットフォームの発展形として、AI エージェント時代の開発基盤を3層で定義する記事。"
 resource: "https://weaveintelligence.io/blog/what-is-an-agentic-development-platform"
 ---
 

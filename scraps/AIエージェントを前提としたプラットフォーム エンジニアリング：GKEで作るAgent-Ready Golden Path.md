@@ -1,5 +1,6 @@
 ---
 type: Slide
+description: "MCP でのコンテキスト供給と Backstage での権限申請を整えた、LegalOn Technologies の実践。"
 resource: "https://speakerdeck.com/legalontechnologies/agent-ready-golden-path-with-gke"
 ---
 

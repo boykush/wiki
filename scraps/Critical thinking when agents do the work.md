@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "エージェントに任せるほどたまる認知負債を避け、批判的思考を保つための勧め。"
 resource: "https://x.com/addyosmani/article/2117512471930167377"
 verified:
   - by: claude-code/claude-opus-5-5

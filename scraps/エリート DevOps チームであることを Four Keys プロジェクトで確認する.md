@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "デプロイの頻度や変更障害率など、4つの指標の定義と計測方法。"
 resource: "https://cloud.google.com/blog/ja/products/gcp/using-the-four-keys-to-measure-your-devops-performance"
 sources:
   - resource: "https://cloud.google.com/blog/products/devops-sre/using-the-four-keys-to-measure-your-devops-performance?hl=en"

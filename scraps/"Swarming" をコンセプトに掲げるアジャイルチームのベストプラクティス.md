@@ -1,5 +1,6 @@
 ---
 type: Slide
+description: "モブプログラミングやトランクベースの開発など、チーム一丸で取り組む実践の発表。"
 ---
 
 #[[Agile]] #[[Team Organization]] #[[Continuous Integration]] #[[Continuous Delivery]]

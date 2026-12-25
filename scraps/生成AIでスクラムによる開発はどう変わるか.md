@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "実装がボトルネックでなくなったときの、スプリントの長さやチームの規模、見積りの見直し。"
 resource: "https://www.ryuzee.com/contents/blog/14605"
 ---
 

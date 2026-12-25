@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "2026年8月の障害は、Istio のサイドカーの容量不足から広がったカスケード障害だった。"
 resource: "https://gigazine.net/news/20260821-why-github-down/"
 ---
 

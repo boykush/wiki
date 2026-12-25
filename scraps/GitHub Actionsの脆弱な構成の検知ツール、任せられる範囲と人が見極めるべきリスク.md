@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "zizmor や CodeQL など5つのツールの比較と、ツールでは検知できないリスクの整理。"
 resource: "https://blog.flatt.tech/entry/2026-github-actions-security-part4"
 ---
 

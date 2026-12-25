@@ -1,5 +1,6 @@
 ---
 type: Slide
+description: "開発者の認知負荷を減らす考え方と、Backstage や Crossplane の例を紹介する入門資料。"
 ---
 
  [[Platform Engineering]]

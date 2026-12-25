@@ -1,5 +1,6 @@
 ---
 type: Slide
+description: "ストーリーマッピングと実例マッピングで合意した振る舞いを、シナリオに書き起こす BDD の進め方。"
 ---
 
 ## Story Mapping, Example Mapping and Scenario Writing

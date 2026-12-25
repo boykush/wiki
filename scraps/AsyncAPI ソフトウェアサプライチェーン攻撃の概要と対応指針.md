@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "2026年7月に npm パッケージへワーム型マルウェア Miasma が注入された侵害と、その対応。"
 resource: "https://blog.flatt.tech/entry/asyncapi_compromise"
 ---
 

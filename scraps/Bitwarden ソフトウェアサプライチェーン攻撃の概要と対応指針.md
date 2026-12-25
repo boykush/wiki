@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "npm の @bitwarden/cli にマルウェアが混入し、認証情報が狙われた侵害と、その対策。"
 resource: "https://blog.flatt.tech/entry/bitwarden_compromise"
 ---
 

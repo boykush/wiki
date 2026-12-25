@@ -1,5 +1,6 @@
 ---
 type: Blog
+description: "リポジトリ作成だけを許す権限の新設や、リフレッシュトークンの取得などの改善の発表。"
 resource: "https://github.blog/changelog/2026-10-13-github-app-improvements-for-least-privilege-and-management/"
 ---
 

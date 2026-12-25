@@ -1,5 +1,6 @@
 ---
 type: Slide
+description: "Mackerel の SRE が、OpenTelemetry のトレースなどで自社サービスの可観測性を高めた経験。"
 ---
 
 #[[Observability]]
