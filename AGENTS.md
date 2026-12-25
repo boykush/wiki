@@ -25,7 +25,7 @@
 ## AIによる操作
 
 - 新しいページの作成には [.claude/skills/learn/SKILL.md](.claude/skills/learn/SKILL.md) を使う。説明と理解度チェックを経て、ユーザーが理解できた内容だけを書く。
-- 記事・登壇資料のURLを要約して残すときは [.claude/skills/digest/SKILL.md](.claude/skills/digest/SKILL.md) を使う。対話なしで1件書き切り、既存ページは変更しない。feed に載っている記事の本文は `mise run fetch-article-body` で取る。
+- 記事・登壇資料のURLを要約して残すときは [.claude/skills/digest/SKILL.md](.claude/skills/digest/SKILL.md) を使う。渡されたURLより一次に近い資料があるときだけ差し替えるかを確認し、それ以外は対話なしで1件書き切る。既存ページは変更しない。feed に載っている記事の本文は `mise run fetch-article-body` で取る。
 - やりたいことに合う道具や機能を探すときは [.claude/skills/discover/SKILL.md](.claude/skills/discover/SKILL.md) を使う。候補を比べて推すところまでで、ページは書かず、選んだものは learn に渡す。
 - 記事・書籍・登壇資料・人物・道具そのものを主題とするページには、frontmatter の `type` で種別を1つ付ける。技術ブログとニュース記事は `Blog`、書籍は `Book`、登壇資料（Speaker Deck などで公開されたスライド）は `Slide`、人物は `Person`、開発者が手元や CI で使う道具（CLI・ライブラリ・フレームワーク・GitHub の Action・エディタとその拡張・手元で動かす MCP サーバーなど）は `Tool`。動かし続けて運用する基盤（サーバー・ミドルウェア・Kubernetes とその拡張・GitHub の App）、SaaS やクラウドのマネージドサービス、エージェント向けのスキル、道具群の総称（`Buf`、`Sigstore` など）、概念、言語・仕様・プロトコル・形式、企業・団体、LLM のモデルのページには付けない。道具の機能・構成要素・設定項目・リソース・配布形態を主題とするページ（`Kubernetes/Pod`、`Claude Code/Hooks`、`Renovate/minimumReleaseAge` など）にも付けない。所有者名の文脈に置いた道具（`k1LoW/runn` など）には付ける。種別を示すためだけのリンクは置かない。同名のページがあるときだけ、記事は `scraps/Blog/`、書籍は `scraps/Book/`、登壇資料は `scraps/Slide/` に置く。
 - 出典のページ（`type` が `Blog` / `Book` / `Slide`）は、その資料の要旨であり資料の別名なので、トップレベルの `resource` にその資料自体の URL を書く。`resource` は常に wiki の外の実物を指し、wiki のページのパスは書かない。

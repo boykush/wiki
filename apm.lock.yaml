@@ -42,9 +42,9 @@ dependencies:
 - repo_url: boykush/backstage-app
   name: catalog-remote-mcp
   host: github.com
-  resolved_commit: c48cf80dbdf9fba7df82089c076a826bcb344815
-  resolved_ref: c48cf80dbdf9fba7df82089c076a826bcb344815
-  version: 0.2.0
+  resolved_commit: 1adbb05ff4a4eb493c89ba473bf2399f16bd3673
+  resolved_ref: 1adbb05ff4a4eb493c89ba473bf2399f16bd3673
+  version: 0.3.0
   virtual_path: agent-plugins/catalog-remote-mcp
   is_virtual: true
   package_type: skill_bundle
@@ -54,15 +54,15 @@ dependencies:
   - .claude/skills/catalog-entity
   - .claude/skills/catalog-entity/SKILL.md
   deployed_file_hashes:
-    .agents/skills/catalog-entity/SKILL.md: sha256:f0ae813299899965717f3e9b7cf269f4df4f4f0b305989d7126d49acf60d80d5
-    .claude/skills/catalog-entity/SKILL.md: sha256:f0ae813299899965717f3e9b7cf269f4df4f4f0b305989d7126d49acf60d80d5
-  content_hash: sha256:e89c3bd0993f89860eb1ef0fb5b9bc8f5ab31a8824151843a8fe2c4066e398d2
+    .agents/skills/catalog-entity/SKILL.md: sha256:e28a0684c8ba0f85d6c5480130fdfe9ff849ffe6d8aee5c9846e457f254e982f
+    .claude/skills/catalog-entity/SKILL.md: sha256:e28a0684c8ba0f85d6c5480130fdfe9ff849ffe6d8aee5c9846e457f254e982f
+  content_hash: sha256:9feb5cdd7da4802878ef45621e3edb35faae5daa87568d426acb825692a94e21
 - repo_url: boykush/scraps
   name: pkm
   host: github.com
-  resolved_commit: dab6b1a360542e2a50892f9c53acd53c6ea3136c
-  resolved_ref: dab6b1a360542e2a50892f9c53acd53c6ea3136c
-  version: 0.5.1
+  resolved_commit: 7beaab6628ed91eb177287b362e4c31cbc88182e
+  resolved_ref: 7beaab6628ed91eb177287b362e4c31cbc88182e
+  version: 0.6.4
   virtual_path: plugins/pkm
   is_virtual: true
   package_type: marketplace_plugin
@@ -84,15 +84,15 @@ dependencies:
   - .claude/skills/verify
   - .claude/skills/verify/SKILL.md
   deployed_file_hashes:
-    .agents/skills/digest/SKILL.md: sha256:5b55818cd337ba42ed354f23343485b4336934193a195bd6694d750818f3815d
+    .agents/skills/digest/SKILL.md: sha256:18d2a56d83e9f2b0cce44f04481d6966db18c59b693de1848060dcae2ca9f16e
     .agents/skills/learn/SKILL.md: sha256:0e7d54d4745a2c7a322b1daa4864c44b966d53ed351932f2016683af983e5c9f
     .agents/skills/recall/SKILL.md: sha256:f9b360912ceca5c9828aaddc8301c54657b7504c179c8195dceeb8c01cf959fe
-    .agents/skills/verify/SKILL.md: sha256:6c858be2df0d1cd701b36fbd4491c7e22ab7966317100bce138febada56c0854
-    .claude/skills/digest/SKILL.md: sha256:5b55818cd337ba42ed354f23343485b4336934193a195bd6694d750818f3815d
+    .agents/skills/verify/SKILL.md: sha256:d6d05d25a063b8c6ad664819416cd5ff53b009313f9e41ce01f9b0825f6d55ea
+    .claude/skills/digest/SKILL.md: sha256:18d2a56d83e9f2b0cce44f04481d6966db18c59b693de1848060dcae2ca9f16e
     .claude/skills/learn/SKILL.md: sha256:0e7d54d4745a2c7a322b1daa4864c44b966d53ed351932f2016683af983e5c9f
     .claude/skills/recall/SKILL.md: sha256:f9b360912ceca5c9828aaddc8301c54657b7504c179c8195dceeb8c01cf959fe
-    .claude/skills/verify/SKILL.md: sha256:6c858be2df0d1cd701b36fbd4491c7e22ab7966317100bce138febada56c0854
-  content_hash: sha256:871e6402d533edb1c6a1b0039521b61d9b844e9280e489327491b475d5d752ea
+    .claude/skills/verify/SKILL.md: sha256:d6d05d25a063b8c6ad664819416cd5ff53b009313f9e41ce01f9b0825f6d55ea
+  content_hash: sha256:93bd8cfc871c43dc3a1a8c0e8528c073a47a8549ed7d3df7baa571eb08e57f29
 deployments:
 - kind: project-relative
   target: claude
@@ -183,7 +183,7 @@ deployments:
   owners:
   - boykush/backstage-app/agent-plugins/catalog-remote-mcp
   active_owner: boykush/backstage-app/agent-plugins/catalog-remote-mcp
-  content_hash: sha256:f0ae813299899965717f3e9b7cf269f4df4f4f0b305989d7126d49acf60d80d5
+  content_hash: sha256:e28a0684c8ba0f85d6c5480130fdfe9ff849ffe6d8aee5c9846e457f254e982f
 - kind: project-relative
   target: claude
   value: .claude/skills/digest
@@ -201,7 +201,7 @@ deployments:
   owners:
   - boykush/scraps/plugins/pkm
   active_owner: boykush/scraps/plugins/pkm
-  content_hash: sha256:5b55818cd337ba42ed354f23343485b4336934193a195bd6694d750818f3815d
+  content_hash: sha256:18d2a56d83e9f2b0cce44f04481d6966db18c59b693de1848060dcae2ca9f16e
 - kind: project-relative
   target: claude
   value: .claude/skills/learn
@@ -255,7 +255,7 @@ deployments:
   owners:
   - boykush/scraps/plugins/pkm
   active_owner: boykush/scraps/plugins/pkm
-  content_hash: sha256:6c858be2df0d1cd701b36fbd4491c7e22ab7966317100bce138febada56c0854
+  content_hash: sha256:d6d05d25a063b8c6ad664819416cd5ff53b009313f9e41ce01f9b0825f6d55ea
 - kind: project-relative
   target: codex
   value: .agents/skills/ade-rule-dsl
@@ -345,7 +345,7 @@ deployments:
   owners:
   - boykush/backstage-app/agent-plugins/catalog-remote-mcp
   active_owner: boykush/backstage-app/agent-plugins/catalog-remote-mcp
-  content_hash: sha256:f0ae813299899965717f3e9b7cf269f4df4f4f0b305989d7126d49acf60d80d5
+  content_hash: sha256:e28a0684c8ba0f85d6c5480130fdfe9ff849ffe6d8aee5c9846e457f254e982f
 - kind: project-relative
   target: codex
   value: .agents/skills/digest
@@ -363,7 +363,7 @@ deployments:
   owners:
   - boykush/scraps/plugins/pkm
   active_owner: boykush/scraps/plugins/pkm
-  content_hash: sha256:5b55818cd337ba42ed354f23343485b4336934193a195bd6694d750818f3815d
+  content_hash: sha256:18d2a56d83e9f2b0cce44f04481d6966db18c59b693de1848060dcae2ca9f16e
 - kind: project-relative
   target: codex
   value: .agents/skills/learn
@@ -417,7 +417,7 @@ deployments:
   owners:
   - boykush/scraps/plugins/pkm
   active_owner: boykush/scraps/plugins/pkm
-  content_hash: sha256:6c858be2df0d1cd701b36fbd4491c7e22ab7966317100bce138febada56c0854
+  content_hash: sha256:d6d05d25a063b8c6ad664819416cd5ff53b009313f9e41ce01f9b0825f6d55ea
 - kind: uri
   target: mcp
   value: adr

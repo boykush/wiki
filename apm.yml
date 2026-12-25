@@ -9,5 +9,5 @@ dependencies:
   apm:
     - boykush/adr/plugins/adr-remote-mcp#0ace14215204963afc46838a03502819e705c4c4 # adr-remote-mcp--v0.1.0
     - boykush/backstage-app/agent-plugins/catalog-remote-mcp#1adbb05ff4a4eb493c89ba473bf2399f16bd3673 # catalog-remote-mcp--v0.3.0
-    - boykush/scraps/plugins/pkm#4a92997467b6c52081a4df78d40ca7ffad73e14d
+    - boykush/scraps/plugins/pkm#7beaab6628ed91eb177287b362e4c31cbc88182e # pkm--v0.6.4
   mcp: []
