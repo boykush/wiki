@@ -1,0 +1,24 @@
+---
+type: Book
+description: "デザインシステムを部品集ではなく、原則とパターンの目的から捉える本。"
+resource: "https://www.smashingmagazine.com/printed-books/design-systems/"
+sources:
+  - resource: "https://www.sitepoint.com/premium/books/design-systems/read/1/"
+    title: "Part 1: Foundations. Design Systems（公開されている第1章）"
+verified:
+  - by: human:boykush
+    at: 2026-12-26T13:26:12Z
+  - by: claude-code/claude-opus-5-6
+    at: 2026-12-26T13:26:12Z
+---
+
+### Authors
+
+Alla Kholmatova
+
+#[[Software Design]]
+
+デザインシステムを単なるUIコンポーネント集とせず、デザイン原則とそれに基づくパターンの目的に焦点を当てて捉える書籍
+
+- 色や口調など製品の個性を伝えるスタイルを「知覚的パターン」と呼ぶ。[[デザイントークン]]は、そうしたデザイン上の決定に名前を付けて配る手段にあたる
+- チームの共通の言語には、名前だけでなく、いつ、なぜ使うかの理解も揃える必要がある。[[ユビキタス言語]]と似るが、対象はUIの部品
