@@ -60,9 +60,9 @@ dependencies:
 - repo_url: boykush/scraps
   name: pkm
   host: github.com
-  resolved_commit: 7beaab6628ed91eb177287b362e4c31cbc88182e
-  resolved_ref: 7beaab6628ed91eb177287b362e4c31cbc88182e
-  version: 0.6.4
+  resolved_commit: 56b9248cd370844d8ea3f391345b3830251b6698
+  resolved_ref: 56b9248cd370844d8ea3f391345b3830251b6698
+  version: 0.7.1
   virtual_path: plugins/pkm
   is_virtual: true
   package_type: marketplace_plugin
@@ -87,12 +87,12 @@ dependencies:
     .agents/skills/digest/SKILL.md: sha256:18d2a56d83e9f2b0cce44f04481d6966db18c59b693de1848060dcae2ca9f16e
     .agents/skills/learn/SKILL.md: sha256:0e7d54d4745a2c7a322b1daa4864c44b966d53ed351932f2016683af983e5c9f
     .agents/skills/recall/SKILL.md: sha256:f9b360912ceca5c9828aaddc8301c54657b7504c179c8195dceeb8c01cf959fe
-    .agents/skills/verify/SKILL.md: sha256:d6d05d25a063b8c6ad664819416cd5ff53b009313f9e41ce01f9b0825f6d55ea
+    .agents/skills/verify/SKILL.md: sha256:a73123c33d5f43546a0cfa982b2c8a4e17e880a232b1bbd6fa2f148bb0d78d0e
     .claude/skills/digest/SKILL.md: sha256:18d2a56d83e9f2b0cce44f04481d6966db18c59b693de1848060dcae2ca9f16e
     .claude/skills/learn/SKILL.md: sha256:0e7d54d4745a2c7a322b1daa4864c44b966d53ed351932f2016683af983e5c9f
     .claude/skills/recall/SKILL.md: sha256:f9b360912ceca5c9828aaddc8301c54657b7504c179c8195dceeb8c01cf959fe
-    .claude/skills/verify/SKILL.md: sha256:d6d05d25a063b8c6ad664819416cd5ff53b009313f9e41ce01f9b0825f6d55ea
-  content_hash: sha256:93bd8cfc871c43dc3a1a8c0e8528c073a47a8549ed7d3df7baa571eb08e57f29
+    .claude/skills/verify/SKILL.md: sha256:a73123c33d5f43546a0cfa982b2c8a4e17e880a232b1bbd6fa2f148bb0d78d0e
+  content_hash: sha256:8de4366aadd14bfb057f283b8f822555cc52327c8a0bbeb29c58e8f2f3ee0858
 deployments:
 - kind: project-relative
   target: claude
@@ -255,7 +255,7 @@ deployments:
   owners:
   - boykush/scraps/plugins/pkm
   active_owner: boykush/scraps/plugins/pkm
-  content_hash: sha256:d6d05d25a063b8c6ad664819416cd5ff53b009313f9e41ce01f9b0825f6d55ea
+  content_hash: sha256:a73123c33d5f43546a0cfa982b2c8a4e17e880a232b1bbd6fa2f148bb0d78d0e
 - kind: project-relative
   target: codex
   value: .agents/skills/ade-rule-dsl
@@ -417,7 +417,7 @@ deployments:
   owners:
   - boykush/scraps/plugins/pkm
   active_owner: boykush/scraps/plugins/pkm
-  content_hash: sha256:d6d05d25a063b8c6ad664819416cd5ff53b009313f9e41ce01f9b0825f6d55ea
+  content_hash: sha256:a73123c33d5f43546a0cfa982b2c8a4e17e880a232b1bbd6fa2f148bb0d78d0e
 - kind: uri
   target: mcp
   value: adr
