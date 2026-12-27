@@ -1,6 +1,15 @@
+---
+sources:
+  - resource: "/The BDD Books - Formulation.md"
+  - resource: "https://cucumber.io/docs/gherkin/reference"
+verified:
+  - by: claude-code/claude-opus-5-6
+    at: 2026-12-27T07:04:48Z
+---
+
 #[[Testing]] #[[Documentation]]
 
-[[Chris Matts]]によって考えられた、以下のフォーマットでテストシナリオを記述する記法
+[[Chris Matts]]が考えたGiven/When/Thenの形式に基づき、以下のようにテストシナリオを記述する記法
 
 ```gherkin
 Scenario: Breaker joins a game
