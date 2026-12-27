@@ -3,8 +3,6 @@ sources:
   - resource: "/The BDD Books - Formulation.md"
   - resource: "https://cucumber.io/docs/gherkin/reference"
 verified:
-  - by: human:boykush
-    at: 2026-12-27T07:05:04Z
   - by: claude-code/claude-opus-5-6
     at: 2026-12-27T07:04:48Z
 ---
