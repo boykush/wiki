@@ -1,6 +1,11 @@
+---
+sources:
+  - resource: "/The BDD Books - Formulation.md"
+---
+
 #[[Testing]] #[[Documentation]]
 
-[[Chris Matts]]によって考えられた、以下のフォーマットでテストシナリオを記述する記法
+[[Chris Matts]]が考えたGiven/When/Thenの形式に基づき、以下のようにテストシナリオを記述する記法
 
 ```gherkin
 Scenario: Breaker joins a game
